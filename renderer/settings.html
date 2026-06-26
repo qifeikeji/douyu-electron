@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' file: data:" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设置</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="settings-panel">
+    <h1>设置</h1>
+    <form id="settings-form">
+      <fieldset>
+        <legend>代理</legend>
+        <div class="toggle-row">
+          <span class="toggle-label">使用 HTTP 代理</span>
+          <label class="ios-switch-wrap">
+            <input type="checkbox" id="proxyModeHttp" class="ios-switch-input" />
+            <span class="ios-switch"><span class="ios-switch-knob"></span></span>
+          </label>
+        </div>
+        <div class="row proxy-addr-row">
+          <label class="proxy-host">
+            <span>HTTP 主机</span>
+            <input type="text" id="proxyHttpHost" placeholder="192.168.1.1" autocomplete="off" />
+          </label>
+          <label class="proxy-port">
+            <span>端口</span>
+            <input type="number" id="proxyHttpPort" placeholder="8118" min="1" max="65535" />
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">使用 SOCKS5 代理</span>
+          <label class="ios-switch-wrap">
+            <input type="checkbox" id="proxyModeSocks" class="ios-switch-input" />
+            <span class="ios-switch"><span class="ios-switch-knob"></span></span>
+          </label>
+        </div>
+        <div class="row proxy-addr-row">
+          <label class="proxy-host">
+            <span>SOCKS5 主机</span>
+            <input type="text" id="proxySocksHost" placeholder="192.168.1.1" autocomplete="off" />
+          </label>
+          <label class="proxy-port">
+            <span>端口</span>
+            <input type="number" id="proxySocksPort" placeholder="8118" min="1" max="65535" />
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">忽略 HTTPS 证书错误（自签名 / 内网，有安全风险）</span>
+          <label class="ios-switch-wrap">
+            <input type="checkbox" id="ignoreCertificateErrors" class="ios-switch-input" />
+            <span class="ios-switch"><span class="ios-switch-knob"></span></span>
+          </label>
+        </div>
+        <p class="field-hint">若服务只支持 HTTP，请在标签页 URL 选 <strong>http</strong>，不要用 https。SSL handshake failed 多为协议或证书不匹配。</p>
+      </fieldset>
+      <fieldset>
+        <legend>URL 白名单</legend>
+        <textarea id="urlWhitelist" rows="10" placeholder="youtube&#10;google&#10;douyu"></textarea>
+        <p class="field-hint">一行一个关键词；请求 URL 须包含任一关键词才允许联网与跳转。<strong>留空</strong>表示不限制外网。内网（127.0.0.1、192.168.x.x、10.x 等）始终放行。</p>
+      </fieldset>
+      <fieldset>
+        <legend>窗口</legend>
+        <label>
+          <span>标题栏名称</span>
+          <input type="text" id="windowTitle" name="windowTitle" placeholder="浏览器" autocomplete="off" />
+        </label>
+        <div class="toggle-row">
+          <span class="toggle-label">隐藏顶部菜单栏（File / Edit / View / Window）</span>
+          <label class="ios-switch-wrap">
+            <input type="checkbox" id="hideMenuBar" class="ios-switch-input" />
+            <span class="ios-switch"><span class="ios-switch-knob"></span></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">关闭主窗口时，同时关闭所有子窗口</span>
+          <label class="ios-switch-wrap">
+            <input type="checkbox" id="closePopupsWhenMainClosed" class="ios-switch-input" />
+            <span class="ios-switch"><span class="ios-switch-knob"></span></span>
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span>主窗口宽度</span>
+            <input type="number" id="windowWidth" name="windowWidth" min="640" max="3840" />
+          </label>
+          <label>
+            <span>主窗口高度</span>
+            <input type="number" id="windowHeight" name="windowHeight" min="480" max="2160" />
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span>子窗口宽度</span>
+            <input type="number" id="popupWindowWidth" name="popupWindowWidth" min="320" max="3840" />
+          </label>
+          <label>
+            <span>子窗口高度</span>
+            <input type="number" id="popupWindowHeight" name="popupWindowHeight" min="240" max="2160" />
+          </label>
+        </div>
+        <label>
+          <span>左侧栏宽度 (px)</span>
+          <input type="number" id="sidebarWidth" name="sidebarWidth" min="120" max="400" />
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>搜索栏</legend>
+        <div class="module-row search-icon-row">
+          <div id="search-icon-preview" class="icon-preview" title="搜索按钮图标"></div>
+          <input type="text" id="searchIconPath" placeholder="搜索按钮图标路径（本地文件）" autocomplete="off" />
+          <button type="button" id="btn-paste-search-icon" class="btn mini">粘贴</button>
+        </div>
+        <p class="field-hint">主界面搜索栏右侧按钮图标；留空则使用默认放大镜。</p>
+      </fieldset>
+      <fieldset class="tabs-fieldset">
+        <legend>标签页（打开 URL）</legend>
+        <div id="tab-modules" class="tab-modules"></div>
+        <button type="button" id="btn-add-tab" class="btn add-tab">+ 新增标签页</button>
+      </fieldset>
+      <fieldset class="tabs-fieldset">
+        <legend>搜索标签页（Google site: 搜索）</legend>
+        <p class="field-hint">站点填 <strong>baidu.com</strong> 等形式；点击 Tab 或搜索按钮时用 Google 搜索 <strong>site:域名 + 顶部关键词</strong>。</p>
+        <div id="search-tab-modules" class="tab-modules"></div>
+        <button type="button" id="btn-add-search-tab" class="btn add-tab">+ 新增搜索标签页</button>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="btn-cancel" class="btn secondary">取消</button>
+        <button type="submit" class="btn primary">保存</button>
+      </div>
+    </form>
+  </div>
+  <script src="../custom-css-util.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

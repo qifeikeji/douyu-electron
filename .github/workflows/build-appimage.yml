@@ -1,0 +1,31 @@
+name: Build AppImage
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-appimage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install latest Electron and electron-builder
+        run: |
+          npm install electron@latest electron-builder@latest --save-dev --no-package-lock
+
+      - name: Build AppImage
+        run: npm run build:appimage
+
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppImage-linux-x64
+          path: dist/*.AppImage
+          if-no-files-found: error
+          retention-days: 90

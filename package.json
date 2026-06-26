@@ -1,0 +1,31 @@
+{
+  "name": "douyu-electron",
+  "productName": "斗鱼Electron",
+  "version": "1.0.0",
+  "description": "Electron 多 Tab 侧边栏浏览器",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:appimage": "electron-builder --linux AppImage --publish never"
+  },
+  "build": {
+    "appId": "com.douyu.electron.browser",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "custom-css-util.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Network",
+      "executableName": "douyu-electron"
+    }
+  }
+}
