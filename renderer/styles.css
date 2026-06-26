@@ -30,9 +30,12 @@ body {
 body {
   display: flex;
   background: transparent;
+  /* 右侧为 WebContentsView，须避免 body 抢点击（否则网页内按钮无法点） */
+  pointer-events: none;
 }
 
 .sidebar {
+  pointer-events: auto;
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
   height: 100vh;
